@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const src = join(root, "custom_components/shadcn_ui");
-for (const f of ["www/panel/panel.js", "www/cards/hsu-cards.js"]) {
+for (const f of ["www/cards/hsu-cards.js"]) {
   if (!existsSync(join(src, f))) {
     console.error(`missing ${f} — run \`pnpm build\` first`);
     process.exit(1);
@@ -17,7 +17,10 @@ for (const f of ["www/panel/panel.js", "www/cards/hsu-cards.js"]) {
 }
 
 const stage = mkdtempSync(join(tmpdir(), "hsu-"));
-cpSync(src, stage, { recursive: true, filter: (p) => !p.includes("__pycache__") && !p.endsWith(".gitkeep") });
+cpSync(src, stage, {
+  recursive: true,
+  filter: (p) => !p.includes("__pycache__") && !p.endsWith(".gitkeep") && !p.includes("/www/panel"),
+});
 
 const version = process.env.HSU_VERSION;
 if (version) {

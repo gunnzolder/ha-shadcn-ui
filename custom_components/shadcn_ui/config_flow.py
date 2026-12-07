@@ -9,18 +9,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import callback
 
-from .const import (
-    CONF_CARDS_DEV_URL,
-    CONF_ICON,
-    CONF_PANEL_DEV_URL,
-    CONF_REQUIRE_ADMIN,
-    CONF_TITLE,
-    CONF_URL_PATH,
-    DEFAULT_ICON,
-    DEFAULT_TITLE,
-    DEFAULT_URL_PATH,
-    DOMAIN,
-)
+from .const import CONF_CARDS_DEV_URL, DOMAIN
 
 
 class ShadcnUiConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -47,13 +36,12 @@ def _valid_dev_url(value: str) -> str:
 
 
 class ShadcnUiOptionsFlow(OptionsFlow):
-    """Sidebar settings + dev URLs (point HA at `pnpm dev:ha` on your Mac)."""
+    """Dev URL option (point HA at `pnpm dev:ha` on your Mac)."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             try:
-                user_input[CONF_PANEL_DEV_URL] = _valid_dev_url(user_input.get(CONF_PANEL_DEV_URL, ""))
                 user_input[CONF_CARDS_DEV_URL] = _valid_dev_url(user_input.get(CONF_CARDS_DEV_URL, ""))
             except vol.Invalid:
                 errors["base"] = "invalid_url"
@@ -65,11 +53,6 @@ class ShadcnUiOptionsFlow(OptionsFlow):
         o = self.config_entry.options
         schema = vol.Schema(
             {
-                vol.Optional(CONF_TITLE, default=o.get(CONF_TITLE, DEFAULT_TITLE)): str,
-                vol.Optional(CONF_ICON, default=o.get(CONF_ICON, DEFAULT_ICON)): str,
-                vol.Optional(CONF_URL_PATH, default=o.get(CONF_URL_PATH, DEFAULT_URL_PATH)): str,
-                vol.Optional(CONF_REQUIRE_ADMIN, default=o.get(CONF_REQUIRE_ADMIN, False)): bool,
-                vol.Optional(CONF_PANEL_DEV_URL, default=o.get(CONF_PANEL_DEV_URL, "")): str,
                 vol.Optional(CONF_CARDS_DEV_URL, default=o.get(CONF_CARDS_DEV_URL, "")): str,
             }
         )

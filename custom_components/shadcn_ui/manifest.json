@@ -7,8 +7,7 @@
   "config_flow": true,
   "dependencies": [
     "frontend",
-    "http",
-    "panel_custom"
+    "http"
   ],
   "documentation": "https://github.com/gunnzolder/ha-shadcn-ui",
   "integration_type": "service",

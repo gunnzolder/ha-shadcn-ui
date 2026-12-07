@@ -46,7 +46,7 @@
        # - /hacsfiles/custom-sidebar/custom-sidebar-plugin.js       # HACS (HA < 2026.11)
    ```
 3. Покладіть згенерований `themes/custom-sidebar/custom-sidebar-config.yaml` у `/config/www/custom-sidebar-config.yaml` (вручну або `pnpm deploy:ha --theme`).
-4. У профілі HA виберіть тему `shadcn_ui` та оновіть сторінку. Усі кольори читаються зі змінних `--hsu-*` теми `shadcn_ui`, тому світла/темна тема перемикається на льоту без перезавантаження конфігу. `custom-sidebar-config.yaml` встановлює `sidebar_mode: "hidden"` (щоб не дублювати наш shadcn-сайдбар на `/home-ui`) та `default_path: "/home-ui"` з `default_path_allowlist`. Свої пункти меню налаштовуються прямо в інтерфейсі через **«Налаштувати меню»** (`frontend/set_user_data` → `hsu_nav`).
+4. У профілі HA виберіть тему `shadcn_ui` та оновіть сторінку. Усі кольори читаються зі змінних `--hsu-*` теми `shadcn_ui`, тому світла/темна тема перемикається на льоту без перезавантаження конфігу. Системний сайдбар HA не ховається й не замінюється — порядок і видимість пунктів керуються стандартним редактором HA (*Профіль → Appearance → Edit*).
 
 ## 2. Гілки й пайплайн
 
