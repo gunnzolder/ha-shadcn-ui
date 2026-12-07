@@ -40,4 +40,4 @@ UI-код ніколи не знає, звідки дані: однаковий 
 - Реєструються в `window.customCards` → видно в пікері карток.
 
 ## Токени → три виходи
-`packages/tokens/tokens.json` → `packages/tokens/theme.css` (панель + картки), `themes/shadcn_ui.yaml` (стандартні екрани HA + змінні `--hsu-*`) і `themes/custom-sidebar/custom-sidebar-config.yaml` (стиль drawer-меню HA через `elchininet/custom-sidebar`, `sidebar_mode: "hidden"` без подвійного сайдбару на `/home-ui` та `default_path: "/home-ui"` з `default_path_allowlist`). CI падає, якщо згенеровані файли не відповідають токенам.
+`packages/tokens/tokens.json` → `packages/tokens/theme.css` (картки + dev-панель), `themes/shadcn_ui.yaml` (стандартні екрани HA + змінні `--hsu-*`) і `themes/custom-sidebar/custom-sidebar-config.yaml` (візуальний стиль системного `ha-sidebar` через `elchininet/custom-sidebar` без заміни й без приховування). CI падає, якщо згенеровані файли не відповідають токенам.

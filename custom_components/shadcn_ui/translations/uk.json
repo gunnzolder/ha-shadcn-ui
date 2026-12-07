@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "shadcn UI",
-        "description": "Додає бічну панель на shadcn і власні картки Lovelace (custom:hsu-*)."
+        "description": "Додає власні картки Lovelace у стилі shadcn (custom:hsu-*)."
       }
     },
     "abort": {
@@ -15,15 +15,9 @@
       "init": {
         "title": "shadcn UI",
         "data": {
-          "sidebar_title": "Назва в бічній панелі",
-          "sidebar_icon": "Іконка",
-          "url_path": "URL-шлях",
-          "require_admin": "Лише для адмінів",
-          "panel_dev_url": "Dev URL панелі",
           "cards_dev_url": "Dev URL карток"
         },
         "data_description": {
-          "panel_dev_url": "Лише для розробки — dev-сервер Vite для панелі (порт 5173, запустіть `pnpm dev:ha`). Порожнє = зібрана версія.",
           "cards_dev_url": "Лише для розробки — dev-сервер Vite для карток (порт 5174, запустіть `pnpm dev:ha`). Порожнє = зібрана версія."
         }
       }
