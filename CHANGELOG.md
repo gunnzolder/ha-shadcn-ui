@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/gunnzolder/ha-shadcn-ui/compare/ha-shadcn-ui-v0.3.0...ha-shadcn-ui-v0.3.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* remove /home-ui panel and restore default expanded HA sidebar ([#15](https://github.com/gunnzolder/ha-shadcn-ui/issues/15)) ([80651cf](https://github.com/gunnzolder/ha-shadcn-ui/commit/80651cf69934fef586a8ab7073ba7abb260a3dc6))
+
 ## [0.3.0](https://github.com/gunnzolder/ha-shadcn-ui/compare/ha-shadcn-ui-v0.2.0...ha-shadcn-ui-v0.3.0) (2026-11-25)
 
 
